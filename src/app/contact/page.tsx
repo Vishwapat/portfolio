@@ -35,7 +35,7 @@ export default function ContactPage() {
         lede={`${profile.availability}. Whether you are hiring, working on something cool, or just want to say hi, send me a message and I will get back to you within two days.`}
       />
 
-      <MarginSection label="Send a message" id="message">
+      <MarginSection label="Send a message" id="send-message">
         <div className="max-w-2xl">
           {emailJs ? (
             <ContactForm config={emailJs} />

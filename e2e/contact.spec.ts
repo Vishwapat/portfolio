@@ -27,7 +27,9 @@ test.describe("contact form", () => {
     });
     await page.getByLabel("Name").fill("Ada Lovelace");
     await page.getByLabel("Email").fill("ada@example.com");
-    await page.getByLabel("Message").fill("We have a summer internship you might like.");
+    await page
+      .getByLabel("Message", { exact: true })
+      .fill("We have a summer internship you might like.");
     // human paced, past the bot timer
     await page.waitForTimeout(2600);
     await page.getByRole("button", { name: "Send message" }).click();
@@ -43,7 +45,9 @@ test.describe("contact form", () => {
     );
     await page.getByLabel("Name").fill("Ada Lovelace");
     await page.getByLabel("Email").fill("ada@example.com");
-    await page.getByLabel("Message").fill("We have a summer internship you might like.");
+    await page
+      .getByLabel("Message", { exact: true })
+      .fill("We have a summer internship you might like.");
     await page.waitForTimeout(2600);
     await page.getByRole("button", { name: "Send message" }).click();
     await expect(page.getByText(/did not go through/)).toBeVisible();
