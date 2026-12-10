@@ -10,7 +10,7 @@ export const profile = {
   degree: "B.Sc. Specialization in Computer Science, Minor in Software Engineering",
   graduation: "April 2028",
   focus: "Full stack",
-  currently: "CS student and licensed financial associate",
+  currently: "CS student and licensed insurance advisor",
 } as const;
 
 export interface Fact {
@@ -21,7 +21,7 @@ export interface Fact {
 /** short key and value pairs under the portrait on /about */
 export const facts: readonly Fact[] = [
   { label: "Home base", value: profile.location },
-  { label: "Day job", value: "Licensed financial associate" },
+  { label: "Day job", value: "Licensed insurance advisor" },
   { label: "School", value: "Computer Science, Western" },
   { label: "Builds", value: "Full stack web apps" },
 ];
@@ -91,7 +91,7 @@ export interface Role {
 
 export const experience: readonly Role[] = [
   {
-    title: "Licensed Financial Associate",
+    title: "Licensed Insurance Advisor",
     company: "World Financial Group",
     start: "Jun 2025",
     end: "Present",
@@ -99,10 +99,9 @@ export const experience: readonly Role[] = [
     current: true,
     summary: "Help clients understand their money, plan what comes next, and feel calm about both.",
     points: [
-      "Earned a life and accident and sickness insurance licence (LLQP) from FSRA Ontario while studying full time.",
-      "Review what clients have already invested and walk them through future options in plain language.",
-      "Run needs assessments that turn income, goals and risk into coverage and savings plans, the same reasoning I later encoded in the Registered Accounts Optimizer.",
-      "Grow a client base through referrals and steady follow up while in school.",
+      "Earned a life and accident and sickness insurance licence (LLQP, FSRA Ontario) while studying full time.",
+      "Run client needs assessments that turn income, goals and risk into coverage and savings plans.",
+      "Review clients' existing investments and explain next steps in plain language so they feel confident.",
     ],
   },
   {
@@ -114,8 +113,7 @@ export const experience: readonly Role[] = [
     summary: "Two years on the register and in the bakery through the busiest shifts of the week.",
     points: [
       "Became the go to person for tech problems on shift, helping customers and coworkers troubleshoot store systems.",
-      "Kept checkout fast and accurate through 2+ years of high traffic shifts, owning every cash and POS transaction end to end.",
-      "Kept high volume bakery output on schedule at peak hours to food safety standards.",
+      "Kept checkout and high volume bakery output fast and accurate through 2+ years of peak shifts.",
     ],
   },
   {
@@ -126,7 +124,7 @@ export const experience: readonly Role[] = [
     type: "Leadership",
     summary: "Four years co-instructing classes for students from young kids to adults.",
     points: [
-      "Helped retain 50+ active members by adapting each lesson to the age and skill level in the room.",
+      "Helped retain 50+ active members over 4 years by co-instructing classes for every age and skill level.",
       "Ran registration, scheduling and parent communication so new and returning families had a smooth start.",
     ],
   },
@@ -188,6 +186,7 @@ export const skills: readonly SkillGroup[] = [
       "SQLite",
       "Jest",
       "JUnit",
+      "pytest",
       "Playwright",
       "Maven",
       "Vercel",

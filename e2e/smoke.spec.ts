@@ -5,7 +5,7 @@ const routes = [
   { path: "/", heading: /explain every line/i },
   { path: "/projects", heading: /finished work/i },
   { path: "/projects/registered-accounts-optimizer", heading: "Registered Accounts Optimizer" },
-  { path: "/projects/stock-market-dashboard", heading: "Stock Market Dashboard" },
+  { path: "/projects/stock-market-dashboard", heading: "Portfolio Analyzer" },
   { path: "/projects/word-blaster", heading: "Word Blaster" },
   { path: "/projects/portfolio", heading: "This Portfolio" },
   { path: "/experience", heading: /showing up/i },

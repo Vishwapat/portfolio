@@ -8,6 +8,6 @@ export default function Image() {
   return renderOg({
     eyebrow: "Experience",
     title: "Seven years of showing up for people.",
-    subtitle: "Licensed financial associate, four years teaching, and Computer Science at Western.",
+    subtitle: "Licensed insurance advisor, four years teaching, and Computer Science at Western.",
   });
 }

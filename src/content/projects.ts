@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import dashboard from "@/assets/work/dashboard.png";
-import optimizerForm from "@/assets/work/optimizer-form.png";
+import dashboardCharts from "@/assets/work/dashboard-charts.png";
+import optimizerInsurance from "@/assets/work/optimizer-insurance.png";
 import optimizerResults from "@/assets/work/optimizer-results.png";
 import portfolio from "@/assets/work/portfolio.png";
 import wordblasterBoss from "@/assets/work/wordblaster-boss.png";
@@ -45,18 +46,18 @@ export const projects: readonly Project[] = [
     slug: "registered-accounts-optimizer",
     title: "Registered Accounts Optimizer",
     summary:
-      "A full stack planner that turns a licensed advisor's reasoning into a tested allocation engine.",
+      "A live planner that turns a licensed advisor's reasoning into tested code: where to save, what it could grow to, and how much insurance a family needs.",
     tagline: "Advisor reasoning, as tested code",
     highlights: [
-      "18 automated tests across the engine and the API",
-      "All tax and growth math in a pure module with no I/O",
-      "JWT authentication with PostgreSQL saved scenarios",
-      "Every recommendation returns the reason behind it",
-      "CI runs the full suite on every push",
+      "Live demo, no sign up",
+      "34 automated tests across the engine and the API",
+      "Monte Carlo range from 1,000 simulated market paths",
+      "DIME life insurance needs calculator",
+      "Every number comes with the reason behind it",
     ],
     year: "2026",
     role: "Solo, end to end",
-    status: "Open source, CI on every push",
+    status: "Live on Vercel, CI on every push",
     stack: [
       "React",
       "JavaScript",
@@ -66,44 +67,49 @@ export const projects: readonly Project[] = [
       "SQL",
       "Jest",
       "GitHub Actions",
+      "Vercel",
     ],
     links: [
+      { label: "Live demo", href: "https://registered-accounts-optimizer.vercel.app" },
       { label: "Source", href: "https://github.com/Vishwapat/registered-accounts-optimizer" },
     ],
     cover: {
       src: optimizerResults,
-      alt: "Optimizer results showing a recommended allocation, the reasoning behind it, and a twenty year growth chart.",
-      caption: "Every recommendation ships with its reasoning, then a twenty year projection.",
+      alt: "Projected growth chart: a shaded band for the likely range of outcomes, a median line and a dashed line for a steady 6 percent return, with a plain language summary underneath.",
+      caption:
+        "One steady line hides risk. The band shows where 8 of 10 simulated futures land, and the summary says it in plain words.",
     },
     problem:
-      "Canadians juggle three tax advantaged accounts with different rules, and the right order depends on income, goals and employer benefits. That reasoning usually lives in an advisor's head. I wanted it in code, where it can be tested, explained and reused.",
+      "Canadians juggle three tax advantaged accounts with different rules, and the right order depends on income, goals and employer benefits. That reasoning usually lives in an advisor's head, and most calculators show one confident line that markets never follow. I wanted the reasoning in code, where it can be tested and explained, and the uncertainty shown honestly.",
     built: [
-      "A pure calculation engine with no I/O: tax brackets, growth projection and the allocation heuristic are plain functions.",
-      "A REST API in Express with JWT authentication and PostgreSQL storage for saved scenarios.",
-      "A React client that collects inputs, shows the allocation with plain language reasons, and charts growth year by year.",
-      "Eighteen automated tests (Jest unit tests for the engine, a Supertest integration test for the API) running in GitHub Actions on every push.",
+      "A pure calculation engine with no I/O: tax brackets, the allocation rules, growth projection, a Monte Carlo simulation and a DIME insurance estimate are all plain functions.",
+      "A seeded Monte Carlo model that runs 1,000 market paths with lognormal yearly returns and reports the 10th, 50th and 90th percentile balance for every year.",
+      "A life insurance needs calculator using the DIME method (debt, income, mortgage, education) from the needs analysis I use as a licensed advisor.",
+      "An Express API with JWT authentication and PostgreSQL saved scenarios, plus serverless functions that reuse the same handlers for the live demo.",
+      "34 automated tests (Jest and Supertest) and a client lint and build, all running in GitHub Actions on every push.",
     ],
     decisions: [
       {
         title: "Keep the math pure",
-        body: "All financial logic sits in a module that never touches the network or the database. That made it trivial to test every branch and impossible for an API bug to silently change a number.",
+        body: "All financial logic sits in modules that never touch the network or the database. That made every branch easy to test and impossible for an API bug to silently change a number.",
       },
       {
-        title: "Explain every output",
-        body: "Each allocation step pushes a human readable reason. A number nobody understands is a number nobody trusts, so the reasoning is part of the response, not an afterthought.",
+        title: "Seed the randomness",
+        body: "Random simulations are hard to test. A seeded generator makes every run reproducible, so the tests can check exact behaviour, like a zero volatility run matching the fixed return projection to the cent.",
       },
       {
-        title: "Isolate yearly constants",
-        body: "Contribution limits and tax brackets change every year. They live in one constants file so an annual update is a one file change with tests to prove nothing else moved.",
+        title: "One handler, two hosts",
+        body: "Locally the app runs on Express; the public demo runs as serverless functions so it loads instantly and costs nothing. Both call the same handler, so the demo can never drift from the tested code.",
       },
     ],
     outcome:
-      "A working full stack app with an 18 test safety net and CI on every push. Next on the roadmap: a hosted deployment and a Monte Carlo mode that shows a range of outcomes instead of a single line.",
+      "A live app anyone can try in one click, with 34 tests and CI on every push. Next on the roadmap: tax brackets for every province and saved scenarios in the frontend.",
     gallery: [
       {
-        src: optimizerForm,
-        alt: "Optimizer input form with income, province, monthly savings and contribution room fields.",
-        caption: "Inputs map one to one to what a client would bring to a planning meeting.",
+        src: optimizerInsurance,
+        alt: "Insurance needs results: an estimated coverage gap in large type, bars for debt, income, mortgage and education, and a numbered explanation.",
+        caption:
+          "The insurance tab breaks the coverage gap into its four parts and explains each one.",
       },
     ],
   },
@@ -172,20 +178,30 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "stock-market-dashboard",
-    title: "Stock Market Dashboard",
+    title: "Portfolio Analyzer",
     summary:
-      "A live analytics dashboard for any US or Canadian ticker, with trend, volatility and regression in one view.",
-    tagline: "Read a stock in thirty seconds",
+      "Enter what a portfolio holds and see its real growth, worst drop, risk and diversification against the TSX or S&P 500.",
+    tagline: "How a portfolio really behaved",
     highlights: [
-      "Any US or Canadian ticker, nothing to install",
-      "Moving averages over 20, 50, 100 and 200 days",
-      "Annualized 20 day rolling volatility",
-      "Trend line reported with its R squared, not just drawn",
+      "Any mix of US and Canadian holdings",
+      "Return, drawdown, Sharpe ratio and beta, each next to the benchmark",
+      "All math in a pure package covered by 24 pytest tests",
+      "Linting and tests in CI on every push",
     ],
     year: "2026",
     role: "Solo, end to end",
     status: "Live on Streamlit Community Cloud",
-    stack: ["Python", "Streamlit", "pandas", "NumPy", "scikit-learn", "matplotlib", "yfinance"],
+    stack: [
+      "Python",
+      "Streamlit",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "matplotlib",
+      "yfinance",
+      "pytest",
+      "GitHub Actions",
+    ],
     links: [
       {
         label: "Live demo",
@@ -195,29 +211,41 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: dashboard,
-      alt: "Stock Market Dashboard showing price, total return, annualized volatility and a price chart with a 50 day moving average.",
-      caption: "Headline metrics up top, then price against a configurable moving average.",
+      alt: "Portfolio Analyzer with a holdings table, benchmark and period settings, and six metrics with their difference from the TSX.",
+      caption: "Type holdings and weights, pick a benchmark, and every metric is shown against it.",
     },
     problem:
-      "Checking whether a stock is trending or just noisy usually means a brokerage terminal or a spreadsheet. I wanted one link anyone could open, type a ticker into, and read in under a minute.",
+      "In client reviews the real question is not how one stock did. It is how the whole portfolio behaved: how much it grew, how far it fell, and whether the holdings actually spread the risk. My first version only charted a single ticker and fit a straight line to its price, which says little. I rebuilt it to answer the real question.",
     built: [
-      "Live price history through the yfinance API for any US or Canadian ticker, over 6 months to 5 years.",
-      "Moving average overlays with 20, 50, 100 and 200 day windows, plus a daily returns chart coloured by gain or loss.",
-      "20 day rolling volatility, annualized with the square root of 252 trading days.",
-      "A linear regression trend line that reports its slope and R squared score, so users can see how reliable the trend is.",
+      "A holdings table for any mix of US and Canadian tickers, with weights scaled to 100 percent and clear errors for bad input.",
+      "Total return, CAGR, volatility, maximum drawdown and Sharpe ratio for the portfolio and the benchmark side by side.",
+      "Beta and R squared from a scikit-learn regression of daily portfolio returns on the benchmark.",
+      "Growth of $10,000, a drawdown chart, a per holding table and a correlation heatmap that shows whether the holdings diversify.",
+      "A pure analytics package with 24 pytest tests on known inputs, plus Ruff and the tests in GitHub Actions on every push.",
     ],
     decisions: [
       {
-        title: "Ship a link, not a setup guide",
-        body: "Streamlit Community Cloud turns a Python script into a public URL. Nobody has to install anything, which is the difference between a project people try and one they skip.",
+        title: "Replace the weak statistic",
+        body: "A regression line on raw price looks rigorous but means little, because prices compound. I removed it and used regression where it belongs: estimating beta from daily returns.",
       },
       {
-        title: "Show confidence, not just a line",
-        body: "A trend line alone can mislead. Reporting R squared next to it tells the reader how much of the movement the trend actually explains.",
+        title: "Only one module touches the network",
+        body: "All math lives in pure functions, and only the data module calls Yahoo Finance. The tests run in about a second with no internet, and every number on screen is covered by one.",
+      },
+      {
+        title: "State the limits on the page",
+        body: "Weights are rebalanced daily and currencies are not converted. Saying so in the app is more useful to a reader than hiding it.",
       },
     ],
     outcome:
-      "Live and public, used as the demo link on my resume. It taught me to design for a reader with thirty seconds, not thirty minutes.",
+      "Rebuilt from a single 143 line script into a tested package with a live demo. A scheduled job visits the app every few hours so the free host does not put it to sleep.",
+    gallery: [
+      {
+        src: dashboardCharts,
+        alt: "Growth of 10,000 dollars for the portfolio against the TSX over five years, with a drawdown chart below.",
+        caption: "Growth against the benchmark, then how far below its last peak each one fell.",
+      },
+    ],
   },
   {
     slug: "portfolio",

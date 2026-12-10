@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 export const metadata = pageMetadata({
   title: "Experience",
   description:
-    "Vishwa Patel's experience: licensed financial associate, four years teaching martial arts, two years in high volume retail, and Computer Science at Western.",
+    "Vishwa Patel's experience: licensed insurance advisor, four years teaching martial arts, two years in high volume retail, and Computer Science at Western.",
   path: "/experience",
 });
 
