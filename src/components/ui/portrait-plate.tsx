@@ -40,7 +40,7 @@ export function PortraitPlate({ photo, className }: PortraitPlateProps) {
       </div>
       <figcaption className="label mt-3 flex justify-between gap-4">
         <span>Fig. 01</span>
-        <span className="truncate">Brampton, ON</span>
+        <span className="truncate">Ontario, Canada</span>
       </figcaption>
     </figure>
   );

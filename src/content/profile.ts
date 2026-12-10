@@ -3,8 +3,7 @@ export const profile = {
   firstName: "Vishwa",
   lastName: "Patel",
   headline: "Software engineer in training, shipping like a professional.",
-  location: "Brampton, ON",
-  coordinates: "43.73 N, 79.76 W",
+  location: "Ontario, Canada",
   availability: "Open to 2027 internships and co-ops",
   school: "Western University",
   degree: "B.Sc. Computer Science, Specialization, Minor in Software Engineering",
@@ -36,7 +35,7 @@ export const chapters: readonly Chapter[] = [
     title: "The mat",
     period: "2019 to 2023",
     body: [
-      "My first job was teaching. For four years I co-instructed martial arts classes at the Academy of Martial Arts in Brampton, for students from young kids to adults, and helped keep more than fifty members coming back.",
+      "My first job was teaching. For four years I co-instructed martial arts classes at the Academy of Martial Arts, for students from young kids to adults, and helped keep more than fifty members coming back.",
       "Teaching a young kid and an adult the same technique in the same hour forces you to explain one idea five different ways. I still use that skill every time I write a README or a pull request.",
     ],
   },

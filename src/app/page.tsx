@@ -30,7 +30,6 @@ export default function HomePage() {
               <span aria-hidden className="pulse-dot size-2 bg-accent" />
               {profile.availability}
             </span>
-            <span className="hidden sm:inline">{profile.coordinates}</span>
           </div>
 
           <h1

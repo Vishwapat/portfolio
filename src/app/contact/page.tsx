@@ -91,8 +91,7 @@ export default function ContactPage() {
       </ul>
 
       <p className="mt-10 max-w-[52ch] text-muted">
-        Based in {profile.location}, studying in London, Ontario. Happy to work on site, hybrid or
-        remote.
+        Based in Ontario. Happy to work on site, hybrid or remote.
       </p>
     </>
   );

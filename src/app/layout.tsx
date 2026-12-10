@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "Python",
     "internship",
     "co-op",
-    "Brampton",
     "Ontario",
   ],
   alternates: { canonical: "/" },

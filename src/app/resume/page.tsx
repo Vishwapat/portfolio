@@ -27,13 +27,11 @@ async function getResumeSize(): Promise<number> {
 
 export default async function ResumePage() {
   const size = await getResumeSize();
-  const updated = process.env.NEXT_PUBLIC_BUILD_DATE;
 
   const facts = [
     { label: "Format", value: "PDF, 1 page, US Letter" },
     { label: "Size", value: `${Math.round(size / 1024)} KB` },
     { label: "Typeset", value: "LaTeX, ATS readable" },
-    { label: "Updated", value: updated },
   ];
 
   return (
