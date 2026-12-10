@@ -45,6 +45,10 @@ Code comments lowercase, brief, no filler.
 
 ## Privacy
 
+- Location is general only: "Ontario, Canada". Never a city, coordinates or a map.
+- No build dates, revision hashes or "issued" stamps anywhere on the site.
+- Keep personal details to the minimum a recruiter needs.
+
 The contact email is never committed. It comes from `NEXT_PUBLIC_CONTACT_EMAIL`
 (set in Vercel project env). The resume PDF is the only place it appears.
 
