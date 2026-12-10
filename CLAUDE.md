@@ -62,3 +62,6 @@ The contact email is never committed. It comes from `NEXT_PUBLIC_CONTACT_EMAIL`
 
 - Optional: set `NEXT_PUBLIC_CONTACT_EMAIL` in Vercel to show email on /contact.
 - Optional: set `GOOGLE_SITE_VERIFICATION` after adding the site to Google Search Console.
+- Contact form: set `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`,
+  `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` in Vercel, then redeploy. The form on /contact stays hidden
+  until all three are set. Template variables are `{{name}}`, `{{email}}`, `{{message}}`.

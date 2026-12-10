@@ -1,8 +1,18 @@
+import { ContactForm } from "@/components/contact/contact-form";
 import { ArrowUpRight, Download, GitHub, LinkedIn, Mail } from "@/components/ui/icons";
 import { PageIntro } from "@/components/ui/page-intro";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { site } from "@/config/site";
 import { profile } from "@/content/profile";
+import { readEmailJsConfig } from "@/lib/contact";
 import { pageMetadata } from "@/lib/metadata";
+
+// literal keys so next inlines them at build time
+const emailJs = readEmailJsConfig({
+  NEXT_PUBLIC_EMAILJS_SERVICE_ID: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+  NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+  NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+});
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -39,7 +49,24 @@ export default function ContactPage() {
         lede={`${profile.availability}. If you are hiring, building something interesting, or just want to compare notes, I would like to hear from you.`}
       />
 
-      <ul className="border-t border-rule-strong">
+      {emailJs ? (
+        <section aria-labelledby="write" className="mb-16 md:mb-24">
+          <SectionHeading index="A" id="write" aside="Goes straight to my inbox">
+            Write to me
+          </SectionHeading>
+          <div className="mt-2">
+            <ContactForm config={emailJs} />
+          </div>
+        </section>
+      ) : null}
+
+      {emailJs ? (
+        <SectionHeading index="B" id="elsewhere" aside="Or find me here">
+          Elsewhere
+        </SectionHeading>
+      ) : null}
+
+      <ul className={emailJs ? "mt-2" : "border-t border-rule-strong"}>
         {channels.map((channel, i) => (
           <li key={channel.label} className="border-b border-rule">
             <a

@@ -52,6 +52,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # dummy ids so the contact form renders; e2e mocks the emailjs api
+          NEXT_PUBLIC_EMAILJS_SERVICE_ID: ci_service
+          NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ci_template
+          NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ci_key
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
       - if: ${{ !cancelled() }}
