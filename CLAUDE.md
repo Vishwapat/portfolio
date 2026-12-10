@@ -29,11 +29,11 @@ Repo https://github.com/Vishwapat/portfolio. Vercel project `vishwapat` (Hobby, 
   Finance is one facet of the story, never the headline. The site itself is proof of rigour.
   Skills are only those on the resume; the About skills table links each to its project.
 - **Design concept**: lecture notes. Section titles live in a left margin as blue italic
-  serif notes (`MarginSection`, `MarginLabel`), key phrases get a highlighter (`Mark`),
+  serif notes (`MarginSection`, `MarginLabel`), no highlighter marks (owner removed them),
   the home headline carries footnotes, lists use a. b. c. or 1. 2. 3. in the margin style.
   Ties to the story: he learned to explain before he learned to build.
 - **Palette**: no green, no orange. Warm paper light theme, deep ink navy dark theme,
-  one cobalt blue "pen" accent (periwinkle at night) plus a translucent highlighter.
+  one cobalt blue "pen" accent (periwinkle at night).
   Tokens live in `src/app/globals.css`. Must work day and night (system default, toggle).
 - **Images**: always `next/image`, static imports for blur placeholders.
 - **Resume**: LaTeX in `resume/`, FontAwesome icons, clickable WYSIWYG links (show the

@@ -36,6 +36,6 @@ describe("projects", () => {
 
   it("links a skill to the projects that use it", () => {
     expect(projectsUsing("react").map((project) => project.slug)).toContain("portfolio");
-    expect(projectsUsing("Flutter")).toEqual([]);
+    expect(projectsUsing("C#")).toEqual([]);
   });
 });

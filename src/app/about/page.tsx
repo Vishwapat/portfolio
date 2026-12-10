@@ -1,7 +1,7 @@
 import Link from "next/link";
 import portrait from "@/assets/portrait.webp";
 import { NextPage } from "@/components/ui/next-page";
-import { MarginSection, Mark } from "@/components/ui/notes";
+import { MarginSection } from "@/components/ui/notes";
 import { PageIntro } from "@/components/ui/page-intro";
 import { PortraitPlate } from "@/components/ui/portrait-plate";
 import { facts, now, skills } from "@/content/profile";
@@ -55,21 +55,21 @@ export default function AboutPage() {
               My first job was teaching. For four years I co-instructed martial arts classes for
               everyone from young kids to adults, and helped keep more than fifty members coming
               back. Teaching the same technique to a seven year old and an adult in the same hour
-              forces you to <Mark>explain one idea five different ways</Mark>. I still use that
-              every time I write a README or a pull request.
+              forces you to explain one idea five different ways. I still use that every time I
+              write a README or a pull request.
             </p>
             <p>
               Two years at Fortinos taught me that reliability is a habit: you do the boring thing
               correctly every time, especially when it is busy. Then I earned my LLQP licence while
               studying full time, and started helping clients make sense of their money. I kept
-              doing the same reasoning across the table, so I went home and{" "}
-              <Mark>wrote it as code, with tests</Mark>.
+              doing the same reasoning across the table, so I went home and wrote it as code, with
+              tests.
             </p>
             <p>
               Now I build full stack software the way I was taught to work with people: patiently,
-              in plain language, and with proof. I would rather{" "}
-              <Mark>finish a few things properly</Mark> than start many, and every project here is
-              public so you can judge the work, not just the description.
+              in plain language, and with proof. I would rather finish a few things properly than
+              start many, and every project here is public so you can judge the work, not just the
+              description.
             </p>
           </div>
 

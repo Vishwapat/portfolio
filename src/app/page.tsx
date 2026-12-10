@@ -4,7 +4,7 @@ import portrait from "@/assets/portrait.webp";
 import { ProjectRow } from "@/components/projects/project-row";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ArrowRight, Download } from "@/components/ui/icons";
-import { MarginLabel, MarginSection, Mark } from "@/components/ui/notes";
+import { MarginLabel, MarginSection } from "@/components/ui/notes";
 import { PortraitPlate } from "@/components/ui/portrait-plate";
 import { site } from "@/config/site";
 import { heroNotes, principles, profile } from "@/content/profile";
@@ -64,8 +64,8 @@ export default function HomePage() {
                 style={delay(2)}
               >
                 I&apos;m Vishwa, a third year Computer Science student at Western. I take projects{" "}
-                <Mark>from the database to the screen</Mark>, test them before anyone else touches
-                them, and write them up so a newcomer can follow along.
+                from the database to the screen, test them before anyone else touches them, and
+                write them up so a newcomer can follow along.
               </p>
 
               <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={delay(3)}>
@@ -145,17 +145,17 @@ export default function HomePage() {
         </ol>
       </MarginSection>
 
-      <MarginSection label="Office hours" number="3" id="office-hours" className="mt-20 md:mt-28">
+      <MarginSection label="Say hello" number="3" id="say-hello" className="mt-20 md:mt-28">
         <p className="max-w-[24ch] font-serif text-title text-balance">
-          Hiring for summer 2027? My door is <em className="text-accent">open.</em>
+          I would love to <em className="text-accent">hear from you.</em>
         </p>
         <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-fg-soft">
-          Internships, co-ops, or a project you want a second pair of hands on. Leave a note and I
-          will get back to you.
+          Hiring for summer 2027, working on something cool, or just want to say hi? Send me a
+          message and I will get back to you.
         </p>
         <div className="mt-8">
           <ButtonLink href="/contact" icon={<ArrowRight />} className="sm:min-w-52">
-            Leave a note
+            Contact me
           </ButtonLink>
         </div>
       </MarginSection>

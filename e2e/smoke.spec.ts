@@ -10,7 +10,7 @@ const routes = [
   { path: "/experience", heading: /showing up/i },
   { path: "/about", heading: /explain things/i },
   { path: "/resume", heading: /one page/i },
-  { path: "/contact", heading: /office hours/i },
+  { path: "/contact", heading: /hear from you/i },
 ];
 
 for (const route of routes) {

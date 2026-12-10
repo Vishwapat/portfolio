@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { activeHref, headerNav } from "@/config/nav";
 import { cn } from "@/lib/cn";
 
-/** desktop navigation; the current page carries a highlighter stroke */
+/** desktop navigation; current page is underlined in the accent */
 export function NavLinks() {
   const current = activeHref(headerNav, usePathname());
 
@@ -26,7 +26,7 @@ export function NavLinks() {
               <span
                 className={cn(
                   "px-0.5",
-                  active && "bg-[linear-gradient(transparent_55%,var(--highlight)_55%)]",
+                  active && "underline decoration-accent decoration-2 underline-offset-8",
                 )}
               >
                 {item.label}

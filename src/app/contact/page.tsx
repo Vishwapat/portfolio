@@ -29,13 +29,13 @@ export default function ContactPage() {
         label="Contact"
         title={
           <>
-            Office hours are <em className="text-accent">open.</em>
+            I would love to <em className="text-accent">hear from you.</em>
           </>
         }
-        lede={`${profile.availability}. Hiring, building something, or have a question about my work? Leave a note below and I will reply within two days.`}
+        lede={`${profile.availability}. Whether you are hiring, working on something cool, or just want to say hi, send me a message and I will get back to you within two days.`}
       />
 
-      <MarginSection label="Leave a note" id="note">
+      <MarginSection label="Send a message" id="message">
         <div className="max-w-2xl">
           {emailJs ? (
             <ContactForm config={emailJs} />
@@ -49,7 +49,7 @@ export default function ContactPage() {
 
       <MarginSection label="Elsewhere" id="elsewhere" className="mt-16 md:mt-20">
         <p className="max-w-[56ch] text-lg leading-relaxed text-fg-soft">
-          Prefer LinkedIn? Find me at{" "}
+          You can also find me on LinkedIn at{" "}
           <a
             href={site.links.linkedin}
             target="_blank"

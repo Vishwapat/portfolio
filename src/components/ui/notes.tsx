@@ -19,15 +19,6 @@ export function MarginLabel({
   );
 }
 
-/** highlighter pen over a key phrase */
-export function Mark({ children }: { children: ReactNode }) {
-  return (
-    <mark className="bg-transparent bg-[linear-gradient(transparent_55%,var(--highlight)_55%)] [box-decoration-break:clone] px-0.5 text-fg [-webkit-box-decoration-break:clone]">
-      {children}
-    </mark>
-  );
-}
-
 interface MarginSectionProps {
   label: string;
   number?: string;

@@ -172,7 +172,7 @@ export const skills: readonly SkillGroup[] = [
   },
   {
     label: "Web and product",
-    items: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS", "Django", "Flutter"],
+    items: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS"],
   },
   {
     label: "Data",
@@ -188,7 +188,6 @@ export const skills: readonly SkillGroup[] = [
       "Jest",
       "Playwright",
       "Vercel",
-      "AWS",
       "LaTeX",
     ],
   },

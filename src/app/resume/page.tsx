@@ -101,7 +101,7 @@ export default async function ResumePage() {
         </figure>
       </div>
 
-      <NextPage href="/contact" label="Office hours" note="Contact" />
+      <NextPage href="/contact" label="Say hello" note="Contact" />
     </>
   );
 }
