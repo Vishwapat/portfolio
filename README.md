@@ -90,4 +90,4 @@ described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-Code is [MIT](LICENSE). Personal content (copy, photos, resume) is all rights reserved.
+Code is [MIT](LICENSE). Personal content (copy, photos, resume) is all rights reserved, see [NOTICE](NOTICE).
