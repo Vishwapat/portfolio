@@ -93,13 +93,13 @@ export const experience: readonly Role[] = [
   {
     title: "Licensed Financial Associate",
     company: "World Financial Group",
-    start: "2024",
+    start: "Jul 2025",
     end: "Present",
     type: "Part time, alongside school",
     current: true,
     summary: "Help clients understand their money, plan what comes next, and feel calm about both.",
     points: [
-      "Earned the LLQP licence while studying full time, authorizing advice on life insurance, TFSA, RRSP and FHSA products.",
+      "Earned a life and accident and sickness insurance licence (LLQP) from FSRA Ontario while studying full time.",
       "Review what clients have already invested and walk them through future options in plain language.",
       "Run needs assessments that turn income, goals and risk into coverage and savings plans, the same reasoning I later encoded in the Registered Accounts Optimizer.",
       "Grow a client base through referrals and steady follow up while in school.",
@@ -153,9 +153,9 @@ export interface Credential {
 
 export const credentials: readonly Credential[] = [
   {
-    name: "Life Licence Qualification Program (LLQP)",
-    issuer: "Licensed life insurance agent, FSRA Ontario",
-    year: "2024",
+    name: "Life and Accident and Sickness Insurance Licence (LLQP)",
+    issuer: "FSRA Ontario",
+    year: "2025",
   },
 ];
 
