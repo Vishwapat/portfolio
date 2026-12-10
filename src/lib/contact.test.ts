@@ -79,12 +79,18 @@ describe("buildEmailJsBody", () => {
     const body = buildEmailJsBody(
       { serviceId: "s", templateId: "t", publicKey: "k" },
       { ...valid, name: "  Ada  " },
+      new Date("2026-12-10T15:30:00Z"),
     );
     expect(body).toEqual({
       service_id: "s",
       template_id: "t",
       user_id: "k",
-      template_params: { name: "Ada", email: valid.email, message: valid.message },
+      template_params: {
+        name: "Ada",
+        email: valid.email,
+        message: valid.message,
+        time: expect.stringContaining("10:30"),
+      },
     });
   });
 });

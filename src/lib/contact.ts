@@ -64,8 +64,8 @@ export function readEmailJsConfig(env: Record<string, string | undefined>): Emai
   return { serviceId, templateId, publicKey };
 }
 
-/** request body for the emailjs rest api; template variables are name, email, message */
-export function buildEmailJsBody(config: EmailJsConfig, input: ContactInput) {
+/** request body for the emailjs rest api; template variables are name, email, message, time */
+export function buildEmailJsBody(config: EmailJsConfig, input: ContactInput, sentAt = new Date()) {
   return {
     service_id: config.serviceId,
     template_id: config.templateId,
@@ -74,6 +74,11 @@ export function buildEmailJsBody(config: EmailJsConfig, input: ContactInput) {
       name: input.name.trim(),
       email: input.email.trim(),
       message: input.message.trim(),
+      time: sentAt.toLocaleString("en-CA", {
+        timeZone: "America/Toronto",
+        dateStyle: "medium",
+        timeStyle: "short",
+      }),
     },
   };
 }
