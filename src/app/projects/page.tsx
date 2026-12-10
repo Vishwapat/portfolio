@@ -25,7 +25,7 @@ export default function ProjectsPage() {
             Small list, <em className="text-accent">finished</em> work.
           </>
         }
-        lede="Every project is public and tested. Each page walks through the problem, what I built, the decisions I would defend in an interview, and what I would do next."
+        lede="Every project is tested, and all but the team course project have public code and a live demo. Each page walks through the problem, what I built, the decisions I would defend in an interview, and what I would do next."
       />
       <MarginSection label="Index" id="index">
         <ul className="-mt-7">

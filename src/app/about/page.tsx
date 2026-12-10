@@ -68,7 +68,7 @@ export default function AboutPage() {
             <p>
               Now I build full stack software the way I was taught to work with people: patiently,
               in plain language, and with proof. I would rather finish a few things properly than
-              start many, and every project here is public so you can judge the work, not just the
+              start many, and my own projects are public so you can judge the work, not just the
               description.
             </p>
           </div>

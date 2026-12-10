@@ -42,7 +42,7 @@ export interface Principle {
 export const principles: readonly Principle[] = [
   {
     title: "Explain it.",
-    body: "If I cannot explain a piece of code to a first year student, I do not understand it well enough to ship it. Every project here has a README written for a newcomer.",
+    body: "If I cannot explain a piece of code to a first year student, I do not understand it well enough to ship it. Each public project has a README written for a newcomer.",
   },
   {
     title: "Test it.",
