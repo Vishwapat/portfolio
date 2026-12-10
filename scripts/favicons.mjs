@@ -1,30 +1,30 @@
-// renders the vp mark at every icon size and writes favicon.ico, icon.svg and manifest pngs
+// renders the vp mark (blue italic serif plus the square pen dot from the header) at every icon size and writes favicon.ico, icon.svg and manifest pngs
 // usage: node scripts/favicons.mjs
 // the svg step needs satori, installed only for the run: npm i --no-save satori
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-const ink = "#12172a";
 const paper = "#f6f3ec";
-const amber = "#f2a33a";
-const font = (await readFile("src/assets/fonts/InstrumentSerif-Regular.ttf")).toString("base64");
+const cobalt = "#2440b8";
+const font = (await readFile("src/assets/fonts/InstrumentSerif-Italic.ttf")).toString("base64");
 
 // small sizes get a heavier, larger mark so it survives 16px
 const markup = (size) => {
   const small = size <= 32;
-  const fontSize = Math.round(size * (small ? 0.74 : 0.6));
-  const bar = Math.max(1, Math.round(size * (small ? 0.09 : 0.06)));
+  const fontSize = Math.round(size * (small ? 0.78 : 0.62));
+  const dot = Math.max(2, Math.round(size * (small ? 0.13 : 0.09)));
   return `<!doctype html><html><head><style>
     @font-face { font-family: Serif; src: url(data:font/ttf;base64,${font}); }
     html, body { margin: 0; width: ${size}px; height: ${size}px; }
-    body { background: ${ink}; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; font-family: Serif; color: ${paper}; overflow: hidden; }
-    span { font-size: ${fontSize}px; line-height: 0.8; letter-spacing: ${small ? "-0.06em" : "-0.02em"};
-      ${small ? "-webkit-text-stroke: " + size / 64 + "px " + paper + ";" : ""} }
-    i { display: block; width: ${Math.round(size * 0.38)}px; height: ${bar}px; background: ${amber};
-      margin-top: ${Math.round(size * 0.07)}px; }
-  </style></head><body><span>VP</span><i></i></body></html>`;
+    body { background: ${paper}; display: flex; align-items: center; justify-content: center;
+      font-family: Serif; font-style: italic; color: ${cobalt}; overflow: hidden; }
+    .mark { display: flex; align-items: flex-end; transform: translateX(-${Math.round(size * 0.02)}px); }
+    span { font-size: ${fontSize}px; line-height: 0.78; letter-spacing: ${small ? "-0.03em" : "-0.03em"};
+      ${small ? "-webkit-text-stroke: " + size / 48 + "px " + cobalt + ";" : ""} }
+    i { display: block; width: ${dot}px; height: ${dot}px; background: ${cobalt};
+      margin-left: ${Math.round(size * 0.03)}px; margin-bottom: ${Math.round(size * 0.02)}px; }
+  </style></head><body><div class="mark"><span>VP</span><i></i></div></body></html>`;
 };
 
 const browser = await chromium.launch();
@@ -77,7 +77,7 @@ await writeFile("public/icon-512.png", icon512);
 // vector favicon: satori converts the serif glyphs to paths, so no font ships with the svg.
 // kept out of package.json since it is a one off build tool with an open upstream advisory
 const satori = await import("satori").then((m) => m.default).catch(() => null);
-const fontData = await readFile("src/assets/fonts/InstrumentSerif-Regular.ttf");
+const fontData = await readFile("src/assets/fonts/InstrumentSerif-Italic.ttf");
 if (satori) {
   const svg = await satori(
     {
@@ -87,29 +87,44 @@ if (satori) {
           width: 64,
           height: 64,
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: ink,
-          color: paper,
+          background: paper,
+          color: cobalt,
           fontFamily: "Serif",
         },
         children: [
           {
-            type: "span",
-            props: {
-              style: {
-                fontSize: 40,
-                lineHeight: 0.8,
-                letterSpacing: -1.5,
-                WebkitTextStroke: "0.9px #f6f3ec",
-              },
-              children: "VP",
-            },
-          },
-          {
             type: "div",
-            props: { style: { width: 24, height: 4, marginTop: 5, background: amber } },
+            props: {
+              style: { display: "flex", alignItems: "flex-end" },
+              children: [
+                {
+                  type: "span",
+                  props: {
+                    style: {
+                      fontSize: 42,
+                      lineHeight: 0.78,
+                      letterSpacing: -0.5,
+                      WebkitTextStroke: `1.2px ${cobalt}`,
+                    },
+                    children: "VP",
+                  },
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      width: 7,
+                      height: 7,
+                      marginLeft: 2,
+                      marginBottom: 1,
+                      background: cobalt,
+                    },
+                  },
+                },
+              ],
+            },
           },
         ],
       },
@@ -117,7 +132,7 @@ if (satori) {
     {
       width: 64,
       height: 64,
-      fonts: [{ name: "Serif", data: fontData, weight: 400, style: "normal" }],
+      fonts: [{ name: "Serif", data: fontData, weight: 400, style: "italic" }],
     },
   );
   await writeFile("src/app/icon.svg", svg + "\n");
