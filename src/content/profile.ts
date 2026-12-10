@@ -110,7 +110,7 @@ export const experience: readonly Role[] = [
     company: "Fortinos",
     start: "May 2022",
     end: "Aug 2024",
-    type: "Part time",
+    type: "Co-op",
     summary: "Two years on the register and in the bakery through the busiest shifts of the week.",
     points: [
       "Kept checkout fast and accurate through 2+ years of high traffic shifts, owning every cash and POS transaction end to end.",
@@ -172,7 +172,7 @@ export const skills: readonly SkillGroup[] = [
   },
   {
     label: "Web and product",
-    items: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS"],
+    items: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS", "Swing"],
   },
   {
     label: "Data",
@@ -186,7 +186,9 @@ export const skills: readonly SkillGroup[] = [
       "PostgreSQL",
       "SQLite",
       "Jest",
+      "JUnit",
       "Playwright",
+      "Maven",
       "Vercel",
       "LaTeX",
     ],
