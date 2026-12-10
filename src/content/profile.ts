@@ -7,8 +7,8 @@ export const profile = {
   location: "Ontario, Canada",
   availability: "Open to 2027 internships and co-ops",
   school: "Western University",
-  degree: "B.Sc. Computer Science, Specialization, Minor in Software Engineering",
-  graduation: "2028",
+  degree: "B.Sc. Specialization in Computer Science, Minor in Software Engineering",
+  graduation: "April 2028",
   focus: "Full stack",
   currently: "CS student and licensed financial associate",
 } as const;
@@ -113,8 +113,9 @@ export const experience: readonly Role[] = [
     type: "Co-op",
     summary: "Two years on the register and in the bakery through the busiest shifts of the week.",
     points: [
+      "Became the go to person for tech problems on shift, helping customers and coworkers troubleshoot store systems.",
       "Kept checkout fast and accurate through 2+ years of high traffic shifts, owning every cash and POS transaction end to end.",
-      "Held high volume bakery output on schedule at peak hours, running commercial ovens to food safety and sanitation standards.",
+      "Kept high volume bakery output on schedule at peak hours to food safety standards.",
     ],
   },
   {
