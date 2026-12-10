@@ -81,7 +81,7 @@ export function ContactForm({ config }: { config: EmailJsConfig }) {
   if (status === "sent") {
     return (
       <div role="status" className="py-10">
-        <p className="label">Message received</p>
+        <p className="text-sm text-muted">Message received</p>
         <p className="mt-4 max-w-[40ch] font-serif text-3xl md:text-4xl">
           Thanks. I read every message and usually reply within two days.
         </p>
@@ -107,17 +107,14 @@ export function ContactForm({ config }: { config: EmailJsConfig }) {
       onSubmit={onSubmit}
       onFocus={markStart}
       aria-label="Contact form"
-      className="relative"
+      className="relative border-t border-rule-strong"
     >
-      {rows.map((row, i) => (
+      {rows.map((row) => (
         <div
           key={row.key}
-          className="grid gap-2 border-b border-rule py-5 transition-colors focus-within:border-accent has-[[aria-invalid=true]]:border-accent md:grid-cols-[3rem_12rem_1fr] md:items-baseline md:gap-8"
+          className="grid gap-2 border-b border-rule py-5 transition-colors focus-within:border-accent has-[[aria-invalid=true]]:border-accent"
         >
-          <span className="label tabular hidden md:block" aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <label htmlFor={`${id}-${row.key}`} className="label">
+          <label htmlFor={`${id}-${row.key}`} className="text-sm text-muted">
             {row.label}
           </label>
           <div>
@@ -141,11 +138,8 @@ export function ContactForm({ config }: { config: EmailJsConfig }) {
         </div>
       ))}
 
-      <div className="grid gap-2 border-b border-rule py-5 transition-colors focus-within:border-accent has-[[aria-invalid=true]]:border-accent md:grid-cols-[3rem_12rem_1fr] md:gap-8">
-        <span className="label tabular hidden pt-3 md:block" aria-hidden="true">
-          03
-        </span>
-        <label htmlFor={`${id}-message`} className="label md:pt-3">
+      <div className="grid gap-2 border-b border-rule py-5 transition-colors focus-within:border-accent has-[[aria-invalid=true]]:border-accent">
+        <label htmlFor={`${id}-message`} className="text-sm text-muted">
           Message
         </label>
         <div>

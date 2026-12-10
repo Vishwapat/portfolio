@@ -8,7 +8,6 @@ export const contentType = "image/png";
 export default async function Image() {
   return renderOg({
     photo: await loadPortrait(),
-    sheet: "00",
     eyebrow: "Portfolio",
     title: "Vishwa Patel",
     subtitle:

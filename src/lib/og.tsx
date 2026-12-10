@@ -38,10 +38,9 @@ const ink = "#0b0e16";
 const paper = "#ece7de";
 const muted = "#959bad";
 const rule = "#2a3040";
-const amber = "#f2a33a";
+const amber = "#9aabff";
 
 interface OgOptions {
-  sheet: string;
   eyebrow: string;
   title: string;
   subtitle?: string;
@@ -50,7 +49,7 @@ interface OgOptions {
 }
 
 /** shared 1200x630 share card in the title block style of the site */
-export async function renderOg({ sheet, eyebrow, title, subtitle, photo }: OgOptions) {
+export async function renderOg({ eyebrow, title, subtitle, photo }: OgOptions) {
   return new ImageResponse(
     <div
       style={{
@@ -75,7 +74,7 @@ export async function renderOg({ sheet, eyebrow, title, subtitle, photo }: OgOpt
           textTransform: "uppercase",
         }}
       >
-        <span>{`Sheet ${sheet} / ${eyebrow}`}</span>
+        <span>{eyebrow}</span>
         <span>vishwapat.vercel.app</span>
       </div>
       <div style={{ display: "flex", height: 1, background: rule, marginTop: 24 }} />

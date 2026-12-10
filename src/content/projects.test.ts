@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getAdjacentProjects, getProject, projects } from "./projects";
+import { getAdjacentProjects, getProject, projects, projectsUsing } from "./projects";
 
 describe("projects", () => {
   it("has unique, url safe slugs", () => {
@@ -32,5 +32,10 @@ describe("projects", () => {
     expect(getAdjacentProjects(first).previous).toBeUndefined();
     expect(getAdjacentProjects(last).next).toBeUndefined();
     expect(getProject("missing")).toBeUndefined();
+  });
+
+  it("links a skill to the projects that use it", () => {
+    expect(projectsUsing("react").map((project) => project.slug)).toContain("portfolio");
+    expect(projectsUsing("Flutter")).toEqual([]);
   });
 });

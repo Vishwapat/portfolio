@@ -1,20 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { activeNav, nav } from "./nav";
+import { activeHref, headerNav, nav } from "./nav";
 
-describe("activeNav", () => {
+describe("activeHref", () => {
   it("matches home only on the root path", () => {
-    expect(activeNav("/")?.label).toBe("Home");
+    expect(activeHref(nav, "/")).toBe("/");
+    expect(activeHref(headerNav, "/")).toBeUndefined();
   });
 
   it("matches nested routes to their section", () => {
-    expect(activeNav("/work/portfolio")?.label).toBe("Work");
+    expect(activeHref(nav, "/projects/portfolio")).toBe("/projects");
   });
 
   it("returns undefined for unknown sections", () => {
-    expect(activeNav("/nope")).toBeUndefined();
+    expect(activeHref(nav, "/nope")).toBeUndefined();
   });
 
-  it("uses unique sheet numbers", () => {
-    expect(new Set(nav.map((item) => item.sheet)).size).toBe(nav.length);
+  it("uses unique links", () => {
+    for (const list of [nav, headerNav]) {
+      expect(new Set(list.map((item) => item.href)).size).toBe(list.length);
+    }
   });
 });

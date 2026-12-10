@@ -2,14 +2,15 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  { path: "/", heading: /already in production/i },
-  { path: "/work", heading: /finished properly/i },
-  { path: "/work/registered-accounts-optimizer", heading: "Registered Accounts Optimizer" },
-  { path: "/work/stock-market-dashboard", heading: "Stock Market Dashboard" },
-  { path: "/work/portfolio", heading: "This Portfolio" },
-  { path: "/about", heading: /engineer next/i },
-  { path: "/resume", heading: /every line earned/i },
-  { path: "/contact", heading: /build something/i },
+  { path: "/", heading: /explain every line/i },
+  { path: "/projects", heading: /finished work/i },
+  { path: "/projects/registered-accounts-optimizer", heading: "Registered Accounts Optimizer" },
+  { path: "/projects/stock-market-dashboard", heading: "Stock Market Dashboard" },
+  { path: "/projects/portfolio", heading: "This Portfolio" },
+  { path: "/experience", heading: /showing up/i },
+  { path: "/about", heading: /explain things/i },
+  { path: "/resume", heading: /one page/i },
+  { path: "/contact", heading: /office hours/i },
 ];
 
 for (const route of routes) {
@@ -62,7 +63,7 @@ test("resume pdf is served as a pdf", async ({ request }) => {
   expect(response.headers()["content-type"]).toContain("application/pdf");
 });
 
-test("unknown routes render the 404 sheet", async ({ page }) => {
+test("unknown routes render the 404 page", async ({ page }) => {
   const response = await page.goto("/this-does-not-exist");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("missing");
@@ -79,4 +80,27 @@ test("structured data describes the person", async ({ page }) => {
   const json = await page.locator('script[type="application/ld+json"]').textContent();
   expect(json).toContain('"@type":"Person"');
   expect(json).toContain("github.com/Vishwapat");
+});
+
+test("old work links redirect to projects", async ({ page }) => {
+  await page.goto("/work/portfolio");
+  await expect(page).toHaveURL(/\/projects\/portfolio$/);
+});
+
+test("skills used in a project link to that project", async ({ page }) => {
+  await page.goto("/about");
+  await page
+    .getByRole("row", { name: /Playwright/ })
+    .getByRole("link")
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/projects\/portfolio$/);
+});
+
+test("no exact location or phone number on the site", async ({ page }) => {
+  for (const path of ["/", "/about", "/experience", "/contact"]) {
+    await page.goto(path);
+    const text = await page.locator("body").innerText();
+    expect(text).not.toMatch(/Brampton|Mississauga|London, ON|\d{3}-\d{4}/);
+  }
 });

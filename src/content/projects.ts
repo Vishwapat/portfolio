@@ -20,6 +20,10 @@ export interface Project {
   title: string;
   /** one line, shown in lists and meta descriptions */
   summary: string;
+  /** a few words that sit above the title on the case study */
+  tagline: string;
+  /** short, checkable facts for the side panel */
+  highlights: readonly string[];
   year: string;
   role: string;
   status: string;
@@ -39,10 +43,27 @@ export const projects: readonly Project[] = [
     title: "Registered Accounts Optimizer",
     summary:
       "A full stack planner that turns a licensed advisor's reasoning into a tested allocation engine.",
+    tagline: "Advisor reasoning, as tested code",
+    highlights: [
+      "18 automated tests across the engine and the API",
+      "All tax and growth math in a pure module with no I/O",
+      "JWT authentication with PostgreSQL saved scenarios",
+      "Every recommendation returns the reason behind it",
+      "CI runs the full suite on every push",
+    ],
     year: "2026",
     role: "Solo, end to end",
     status: "Open source, CI on every push",
-    stack: ["React", "Vite", "Express", "PostgreSQL", "JWT", "Jest", "GitHub Actions"],
+    stack: [
+      "React",
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "SQL",
+      "Jest",
+      "GitHub Actions",
+    ],
     links: [
       { label: "Source", href: "https://github.com/Vishwapat/registered-accounts-optimizer" },
     ],
@@ -88,6 +109,13 @@ export const projects: readonly Project[] = [
     title: "Stock Market Dashboard",
     summary:
       "A live analytics dashboard for any US or Canadian ticker, with trend, volatility and regression in one view.",
+    tagline: "Read a stock in thirty seconds",
+    highlights: [
+      "Any US or Canadian ticker, nothing to install",
+      "Moving averages over 20, 50, 100 and 200 days",
+      "Annualized 20 day rolling volatility",
+      "Trend line reported with its R squared, not just drawn",
+    ],
     year: "2026",
     role: "Solo, end to end",
     status: "Live on Streamlit Community Cloud",
@@ -130,18 +158,34 @@ export const projects: readonly Project[] = [
     title: "This Portfolio",
     summary:
       "The site you are on, engineered like production software, from CI gates to iPhone WebKit tests.",
+    tagline: "The site is the evidence",
+    highlights: [
+      "Lint, types, unit and end to end tests gate every deploy",
+      "Tested on desktop Chromium and iPhone WebKit",
+      "Automated accessibility checks on every page",
+      "Strict Content Security Policy and pinned CI actions",
+      "Resume typeset in LaTeX and built in CI",
+    ],
     year: "2026",
     role: "Design and engineering",
     status: "Live, deployed on every push",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Playwright", "Vercel"],
-    links: [
-      { label: "Source", href: "https://github.com/Vishwapat/portfolio" },
-      { label: "Live", href: "https://vishwapat.vercel.app" },
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Playwright",
+      "Git",
+      "GitHub Actions",
+      "Vercel",
+      "LaTeX",
     ],
+    links: [{ label: "Source", href: "https://github.com/Vishwapat/portfolio" }],
     cover: {
       src: portfolio,
-      alt: "The portfolio home page shown split in two, the light paper theme on the left and the dark ink theme on the right.",
-      caption: "One set of tokens, two themes: warm paper by day, deep ink by night.",
+      alt: "The portfolio home page: a large serif headline with two footnote markers, a short introduction, footnotes and a portrait.",
+      caption:
+        "The home page reads like a page of good notes: a claim, then footnotes that back it up.",
     },
     problem:
       "A portfolio that only claims engineering skill is easy to ignore. I wanted the site itself to be the evidence: something a reviewer can open on GitHub and find held to the same bar as production code.",
@@ -161,8 +205,8 @@ export const projects: readonly Project[] = [
         body: "Most first visits come from a phone. Navigation sits in a thumb reach tab bar, layouts respect iPhone safe areas, and every change is tested in WebKit.",
       },
       {
-        title: "No template look",
-        body: "Ruled lines, numbered sheets and a serif display face instead of rounded cards and gradients. The design borrows from engineering drawings because that is the discipline the site is about.",
+        title: "Lecture notes, not a template",
+        body: "Margin notes, footnotes and a single blue pen instead of rounded cards and gradients. The design borrows from well made lecture notes, because explaining clearly is the skill the site is about.",
       },
     ],
     outcome:
@@ -180,4 +224,10 @@ export function getAdjacentProjects(slug: string) {
     previous: index > 0 ? projects[index - 1] : undefined,
     next: index >= 0 && index < projects.length - 1 ? projects[index + 1] : undefined,
   };
+}
+
+/** projects on this site that use a skill, so a skill can point at its proof */
+export function projectsUsing(skill: string): readonly Project[] {
+  const key = skill.toLowerCase();
+  return projects.filter((project) => project.stack.some((item) => item.toLowerCase() === key));
 }

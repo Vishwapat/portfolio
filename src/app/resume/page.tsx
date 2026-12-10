@@ -4,7 +4,7 @@ import Image from "next/image";
 import preview from "@/assets/resume-preview.webp";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ArrowUpRight, Download } from "@/components/ui/icons";
-import { NextSheet } from "@/components/ui/next-sheet";
+import { NextPage } from "@/components/ui/next-page";
 import { PageIntro } from "@/components/ui/page-intro";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -37,18 +37,17 @@ export default async function ResumePage() {
   return (
     <>
       <PageIntro
-        sheet="03"
-        eyebrow="Resume"
+        label="Resume"
         title={
           <>
-            One page. <em className="text-accent">Every</em> line earned.
+            The whole story, on <em className="text-accent">one page.</em>
           </>
         }
-        lede="The same document I send to recruiters, typeset in LaTeX and versioned with this site. Open it in the browser or download a copy."
+        lede="The same document I send to recruiters, typeset in LaTeX and versioned with this site. Read it right here, or download a copy."
       />
 
       <div className="grid gap-12 md:grid-cols-12 md:gap-10">
-        <aside className="md:sticky md:top-24 md:col-span-4 md:self-start">
+        <aside className="md:sticky md:top-24 md:col-span-3 md:self-start">
           <div className="flex flex-col gap-3">
             <ButtonLink href={pdfPath} external icon={<ArrowUpRight />}>
               Open PDF
@@ -75,12 +74,18 @@ export default async function ResumePage() {
           </dl>
         </aside>
 
-        <figure className="md:col-span-8">
+        <figure className="md:col-span-9">
+          {/* desktop reads the real pdf inline; phones get a crisp preview that opens the pdf */}
+          <iframe
+            src={`${pdfPath}#view=FitH&toolbar=0`}
+            title="Vishwa Patel resume"
+            className="hidden aspect-[8.5/11] w-full border border-rule bg-white p-0 md:block"
+          />
           <a
             href={pdfPath}
             target="_blank"
             rel="noopener noreferrer"
-            className="crop-marks group block"
+            className="group block md:hidden"
             aria-label="Open the resume PDF in a new tab"
           >
             <Image
@@ -92,14 +97,11 @@ export default async function ResumePage() {
               className="h-auto w-full border border-rule bg-white shadow-[0_1px_0_var(--rule),0_24px_48px_-24px_rgb(0_0_0/0.25)] transition-transform duration-500 group-hover:-translate-y-1"
             />
           </a>
-          <figcaption className="label mt-4 flex justify-between">
-            <span>Fig. 03 / Page 1 of 1</span>
-            <span>Click to open</span>
-          </figcaption>
+          <figcaption className="label mt-4 md:hidden">Tap to open the PDF</figcaption>
         </figure>
       </div>
 
-      <NextSheet href="/contact" sheet="04" label="Get in touch" note="Contact" />
+      <NextPage href="/contact" label="Office hours" note="Contact" />
     </>
   );
 }

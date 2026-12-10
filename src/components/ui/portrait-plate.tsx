@@ -12,7 +12,7 @@ interface PortraitPlateProps {
  */
 export function PortraitPlate({ photo, className }: PortraitPlateProps) {
   return (
-    <figure className={cn("crop-marks", className)}>
+    <figure className={cn("border border-rule bg-bg-sunk p-2", className)}>
       <div className="relative aspect-[4/5] overflow-hidden bg-fg text-bg">
         {photo ? (
           <Image
@@ -38,10 +38,6 @@ export function PortraitPlate({ photo, className }: PortraitPlateProps) {
           </div>
         )}
       </div>
-      <figcaption className="label mt-3 flex justify-between gap-4">
-        <span>Fig. 01</span>
-        <span className="truncate">Ontario, Canada</span>
-      </figcaption>
     </figure>
   );
 }

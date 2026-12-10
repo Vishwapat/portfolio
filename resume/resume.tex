@@ -27,11 +27,11 @@
   pdfkeywords={software engineer, computer science, fintech, TypeScript, Python, React, Next.js}
 }
 
-%% palette: ink navy for structure, burnt amber for one accent
+%% palette: ink navy for structure, cobalt for one accent
 \definecolor{ink}{HTML}{141824}
 \definecolor{navy}{HTML}{1F2A44}
 \definecolor{muted}{HTML}{545A6B}
-\definecolor{accent}{HTML}{B4400B}
+\definecolor{accent}{HTML}{2440B8}
 \definecolor{rule}{HTML}{C9C3B6}
 
 \color{ink}
@@ -71,7 +71,9 @@
 \link{https://vishwapat.vercel.app}{\faGlobe}{vishwapat.vercel.app}\sep
 \link{https://github.com/Vishwapat}{\faGithub}{github.com/Vishwapat}\sep
 \link{https://www.linkedin.com/in/vishwa-p-518408328/}{\faLinkedin}{linkedin.com/in/vishwa-p-518408328}\par\vspace{1.5pt}
-\IfFileExists{contact.tex}{\input{contact}}{}%
+% public build reads contact.tex (no phone); resume:private passes contact-private
+\providecommand{\contactfile}{contact}%
+\IfFileExists{\contactfile.tex}{\input{\contactfile}}{}%
 {\color{accent}\icon{\faMapMarker*}}\,Ontario, Canada}
 \par\vspace{2pt}
 

@@ -2,29 +2,33 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { activeNav, nav } from "@/config/nav";
+import { activeHref, headerNav } from "@/config/nav";
 import { cn } from "@/lib/cn";
 
-/** desktop navigation with sheet numbers */
+/** desktop navigation; the current page carries a highlighter stroke */
 export function NavLinks() {
-  const current = activeNav(usePathname());
+  const current = activeHref(headerNav, usePathname());
 
   return (
-    <ul className="hidden items-center md:flex">
-      {nav.slice(1).map((item) => {
-        const active = current?.href === item.href;
+    <ul className="hidden items-center gap-1 md:flex">
+      {headerNav.map((item) => {
+        const active = current === item.href;
         return (
           <li key={item.href}>
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group flex min-h-11 items-center gap-2 px-3 text-sm transition-colors",
+                "flex min-h-11 items-center px-3 text-sm transition-colors",
                 active ? "text-fg" : "text-muted hover:text-fg",
               )}
             >
-              <span className={cn("label tabular", active && "text-accent")}>{item.sheet}</span>
-              <span className={cn("link-draw", active && "bg-[length:100%_1px]")}>
+              <span
+                className={cn(
+                  "px-0.5",
+                  active && "bg-[linear-gradient(transparent_55%,var(--highlight)_55%)]",
+                )}
+              >
                 {item.label}
               </span>
             </Link>

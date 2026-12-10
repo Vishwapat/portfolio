@@ -6,9 +6,8 @@ export const contentType = "image/png";
 
 export default function Image() {
   return renderOg({
-    sheet: "02",
     eyebrow: "About",
-    title: "Teacher first. Engineer next.",
+    title: "I learned to explain things before I learned to build them.",
     subtitle: "Four years teaching, a professional licence, and now Computer Science at Western.",
   });
 }

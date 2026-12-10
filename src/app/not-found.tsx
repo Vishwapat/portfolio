@@ -4,19 +4,19 @@ import { ArrowRight } from "@/components/ui/icons";
 export default function NotFound() {
   return (
     <section className="flex min-h-[70svh] flex-col justify-center py-16">
-      <p className="label">Error 404 / Sheet not found</p>
+      <p className="label">Error 404</p>
       <h1 className="mt-6 max-w-[16ch] font-serif text-title">
-        This sheet is <em className="text-accent">missing</em> from the set.
+        This page is <em className="text-accent">missing.</em>
       </h1>
       <p className="mt-6 max-w-[48ch] text-lg text-fg-soft">
-        The page you asked for does not exist or has moved. The index is a safer place to start.
+        The page you asked for does not exist or has moved. The home page is a safer place to start.
       </p>
       <div className="mt-10 flex flex-col gap-3 sm:flex-row">
         <ButtonLink href="/" icon={<ArrowRight />}>
           Back home
         </ButtonLink>
-        <ButtonLink href="/work" variant="outline" icon={<ArrowRight />}>
-          See the work
+        <ButtonLink href="/projects" variant="outline" icon={<ArrowRight />}>
+          See the projects
         </ButtonLink>
       </div>
     </section>

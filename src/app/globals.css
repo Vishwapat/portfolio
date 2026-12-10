@@ -2,11 +2,9 @@
 
 /*
  * palette rationale
- * light: warm paper instead of white cuts glare in daylight and reads as print, not app.
- *        ink navy text signals competence and calm; burnt amber is the single accent,
- *        the complement of navy, so calls to action are the first thing the eye finds.
- * dark:  deep blue black instead of pure black avoids halation on oled screens;
- *        warm off white text lowers eye strain at night; amber reads like a desk lamp.
+ * concept: lecture notes. warm paper, ink text, one blue pen for marks and links.
+ * light: paper cuts glare and reads as print; cobalt is the teacher's pen.
+ * dark:  deep blue black avoids oled halation; periwinkle keeps the pen readable at night.
  * every text pairing below clears wcag aa (4.5:1) in its theme.
  */
 :root {
@@ -17,9 +15,10 @@
   --muted: #565c6e;
   --rule: #d6d0c2;
   --rule-strong: #12172a;
-  --accent: #b4400b;
+  --accent: #2440b8;
   --accent-ink: #ffffff;
-  --focus: #b4400b;
+  --focus: #2440b8;
+  --highlight: rgb(36 64 184 / 0.14);
   --tab-bar-h: 64px;
   color-scheme: light;
 }
@@ -32,9 +31,10 @@
   --muted: #959bad;
   --rule: #252a39;
   --rule-strong: #ece7de;
-  --accent: #f2a33a;
+  --accent: #9aabff;
   --accent-ink: #0b0e16;
-  --focus: #f2a33a;
+  --focus: #9aabff;
+  --highlight: rgb(154 171 255 / 0.2);
   color-scheme: dark;
 }
 
@@ -48,9 +48,10 @@
     --muted: #959bad;
     --rule: #252a39;
     --rule-strong: #ece7de;
-    --accent: #f2a33a;
+    --accent: #9aabff;
     --accent-ink: #0b0e16;
-    --focus: #f2a33a;
+    --focus: #9aabff;
+    --highlight: rgb(154 171 255 / 0.2);
     color-scheme: dark;
   }
 }
@@ -67,6 +68,7 @@
   --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-highlight: var(--highlight);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;

@@ -23,7 +23,7 @@ export default async function AppleIcon() {
       }}
     >
       <span>VP</span>
-      <div style={{ display: "flex", width: 56, height: 6, marginTop: 6, background: "#f2a33a" }} />
+      <div style={{ display: "flex", width: 56, height: 6, marginTop: 6, background: "#9aabff" }} />
     </div>,
     { ...size, fonts: [{ name: "Serif", data: serif, style: "normal", weight: 400 }] },
   );

@@ -3,20 +3,28 @@ import type { Route } from "next";
 export interface NavItem {
   href: Route;
   label: string;
-  /** sheet number shown in the title block and nav */
-  sheet: string;
 }
 
+/** phone tab bar */
 export const nav: readonly NavItem[] = [
-  { href: "/", label: "Home", sheet: "00" },
-  { href: "/work", label: "Work", sheet: "01" },
-  { href: "/about", label: "About", sheet: "02" },
-  { href: "/resume", label: "Resume", sheet: "03" },
-  { href: "/contact", label: "Contact", sheet: "04" },
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/experience", label: "Experience" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
-/** resolves the active nav item for a pathname, nested routes match their section */
-export function activeNav(pathname: string): NavItem | undefined {
-  if (pathname === "/") return nav[0];
-  return nav.find((item) => item.href !== "/" && pathname.startsWith(item.href));
+/** desktop header, in reading order */
+export const headerNav: readonly NavItem[] = [
+  { href: "/projects", label: "Projects" },
+  { href: "/experience", label: "Experience" },
+  { href: "/about", label: "About" },
+  { href: "/resume", label: "Resume" },
+  { href: "/contact", label: "Contact" },
+];
+
+/** resolves the active item for a pathname; nested routes match their section */
+export function activeHref(items: readonly NavItem[], pathname: string): Route | undefined {
+  if (pathname === "/") return items.find((item) => item.href === "/")?.href;
+  return items.find((item) => item.href !== "/" && pathname.startsWith(item.href))?.href;
 }

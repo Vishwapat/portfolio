@@ -2,68 +2,160 @@
 export const profile = {
   firstName: "Vishwa",
   lastName: "Patel",
-  headline: "Software engineer in training, shipping like a professional.",
+  role: "Full stack developer",
+  headline: "Full stack software, built to be trusted.",
   location: "Ontario, Canada",
   availability: "Open to 2027 internships and co-ops",
   school: "Western University",
   degree: "B.Sc. Computer Science, Specialization, Minor in Software Engineering",
   graduation: "2028",
+  focus: "Full stack",
+  currently: "CS student and licensed financial associate",
 } as const;
 
-export interface Stat {
-  value: string;
+export interface Fact {
   label: string;
+  value: string;
 }
 
-export const stats: readonly Stat[] = [
-  { value: "4 yrs", label: "teaching a room of students" },
-  { value: "50+", label: "members helped retain" },
-  { value: "18", label: "tests guarding one engine" },
-  { value: "1", label: "professional licence, earned while studying" },
+/** short key and value pairs under the portrait on /about */
+export const facts: readonly Fact[] = [
+  { label: "Home base", value: profile.location },
+  { label: "Day job", value: "Licensed financial associate" },
+  { label: "School", value: "Computer Science, Western" },
+  { label: "Builds", value: "Full stack web apps" },
 ];
 
-export interface Chapter {
-  index: string;
+/** this term; keep it to three lines and update it often */
+export const now: readonly string[] = [
+  "Rebuilding this site into the home for everything I ship next",
+  "Learning AI engineering: retrieval, evaluation and tool calling",
+  "Third year Computer Science at Western, Minor in Software Engineering",
+];
+
+export interface Principle {
   title: string;
-  period: string;
-  body: readonly string[];
+  body: string;
 }
 
-export const chapters: readonly Chapter[] = [
+/** how i work, in three short rules i can defend in an interview */
+export const principles: readonly Principle[] = [
   {
-    index: "01",
-    title: "The mat",
-    period: "2019 to 2023",
-    body: [
-      "My first job was teaching. For four years I co-instructed martial arts classes at the Academy of Martial Arts, for students from young kids to adults, and helped keep more than fifty members coming back.",
-      "Teaching a young kid and an adult the same technique in the same hour forces you to explain one idea five different ways. I still use that skill every time I write a README or a pull request.",
+    title: "Explain it.",
+    body: "If I cannot explain a piece of code to a first year student, I do not understand it well enough to ship it. Every project here has a README written for a newcomer.",
+  },
+  {
+    title: "Test it.",
+    body: "Numbers get tests before they get a user interface. CI runs unit, integration and end to end checks on every push, and nothing deploys until they pass.",
+  },
+  {
+    title: "Ship it.",
+    body: "A project that needs a setup guide is a project nobody opens. I deploy to a public link, from the database to the screen.",
+  },
+];
+
+export interface Footnote {
+  id: string;
+  text: string;
+  href: "/projects" | "/experience" | "/about";
+  link: string;
+}
+
+/** the claims in the home headline, each backed by a page */
+export const heroNotes: readonly Footnote[] = [
+  {
+    id: "note-1",
+    text: "Three public projects, each built end to end and tested in CI.",
+    href: "/projects",
+    link: "See the projects",
+  },
+  {
+    id: "note-2",
+    text: "Four years teaching martial arts, and a licence earned advising real clients about their money.",
+    href: "/experience",
+    link: "See the experience",
+  },
+];
+
+export interface Role {
+  title: string;
+  company: string;
+  start: string;
+  end: string;
+  /** employment type, never a city */
+  type: string;
+  summary: string;
+  points: readonly string[];
+  current?: boolean;
+}
+
+export const experience: readonly Role[] = [
+  {
+    title: "Licensed Financial Associate",
+    company: "World Financial Group",
+    start: "2024",
+    end: "Present",
+    type: "Part time, alongside school",
+    current: true,
+    summary: "Help clients understand their money, plan what comes next, and feel calm about both.",
+    points: [
+      "Earned the LLQP licence while studying full time, authorizing advice on life insurance, TFSA, RRSP and FHSA products.",
+      "Review what clients have already invested and walk them through future options in plain language.",
+      "Run needs assessments that turn income, goals and risk into coverage and savings plans, the same reasoning I later encoded in the Registered Accounts Optimizer.",
+      "Grow a client base through referrals and steady follow up while in school.",
     ],
   },
   {
-    index: "02",
-    title: "The counter",
-    period: "2022 to 2024",
-    body: [
-      "Two years at Fortinos, on the register and in the bakery, through the busiest shifts of the week. It is not glamorous work, but it is where I learned that reliability is a habit: you do the boring thing correctly every single time, especially when it is busy.",
+    title: "Customer Service and Bakery Associate",
+    company: "Fortinos",
+    start: "May 2022",
+    end: "Aug 2024",
+    type: "Part time",
+    summary: "Two years on the register and in the bakery through the busiest shifts of the week.",
+    points: [
+      "Kept checkout fast and accurate through 2+ years of high traffic shifts, owning every cash and POS transaction end to end.",
+      "Held high volume bakery output on schedule at peak hours, running commercial ovens to food safety and sanitation standards.",
     ],
   },
   {
-    index: "03",
-    title: "The licence",
-    period: "2024 to now",
-    body: [
-      "I earned my LLQP licence while studying full time and now work as a licensed associate with World Financial Group. The job is translating complicated products into plain language for real people making real decisions.",
-      "It is also where my first serious project came from. I kept doing the same reasoning across the table, so I went home and wrote it as code, with tests.",
+    title: "Teaching Assistant",
+    company: "Academy of Martial Arts",
+    start: "Sep 2019",
+    end: "Jul 2023",
+    type: "Leadership",
+    summary: "Four years co-instructing classes for students from young kids to adults.",
+    points: [
+      "Helped retain 50+ active members by adapting each lesson to the age and skill level in the room.",
+      "Ran registration, scheduling and parent communication so new and returning families had a smooth start.",
     ],
   },
+];
+
+export const education = {
+  school: profile.school,
+  degree: profile.degree,
+  period: `Expected ${profile.graduation}`,
+  coursework: [
+    "Data Structures and Algorithms",
+    "Databases",
+    "Software Engineering",
+    "Data Science",
+    "Discrete Mathematics",
+    "Logic",
+  ],
+} as const;
+
+export interface Credential {
+  name: string;
+  issuer: string;
+  year: string;
+}
+
+export const credentials: readonly Credential[] = [
   {
-    index: "04",
-    title: "The code",
-    period: "Now",
-    body: [
-      "I am a third year Computer Science student at Western University, specializing in CS with a minor in Software Engineering. I care about the parts of software people skip: tests, accessibility, performance and documentation.",
-      "I have a small set of projects so far, and I would rather finish a few things properly than start many. Each one is public, so you can judge the work, not just the description.",
-    ],
+    name: "Life Licence Qualification Program (LLQP)",
+    issuer: "Licensed life insurance agent, FSRA Ontario",
+    year: "2024",
   },
 ];
 
@@ -72,18 +164,32 @@ export interface SkillGroup {
   items: readonly string[];
 }
 
+/** mirrors the resume skills section; nothing here that is not on the resume */
 export const skills: readonly SkillGroup[] = [
   {
     label: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "Java", "SQL", "C++", "C#", "HTML/CSS"],
+    items: ["Python", "TypeScript", "JavaScript", "Java", "SQL", "C++", "C#", "HTML/CSS"],
   },
   {
-    label: "Frameworks",
-    items: ["React", "Next.js", "Node.js", "Express", "Django", "Tailwind CSS", "Flutter"],
+    label: "Web and product",
+    items: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS", "Django", "Flutter"],
   },
-  { label: "Data", items: ["pandas", "NumPy", "scikit-learn", "matplotlib", "Streamlit"] },
   {
-    label: "Tooling",
-    items: ["Git", "GitHub Actions", "Vercel", "AWS", "PostgreSQL", "Jest", "Playwright", "LaTeX"],
+    label: "Data",
+    items: ["pandas", "NumPy", "scikit-learn", "matplotlib", "Streamlit", "Jupyter"],
+  },
+  {
+    label: "Tooling and delivery",
+    items: [
+      "Git",
+      "GitHub Actions",
+      "PostgreSQL",
+      "SQLite",
+      "Jest",
+      "Playwright",
+      "Vercel",
+      "AWS",
+      "LaTeX",
+    ],
   },
 ];

@@ -14,7 +14,7 @@ export function PersonJsonLd() {
         familyName: profile.lastName,
         url: site.url,
         image: `${site.url}/opengraph-image`,
-        jobTitle: "Software Engineering Student",
+        jobTitle: profile.role,
         description: site.description,
         alumniOf: { "@type": "CollegeOrUniversity", name: profile.school },
         homeLocation: { "@type": "Place", name: profile.location },
