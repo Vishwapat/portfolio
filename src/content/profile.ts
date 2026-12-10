@@ -101,7 +101,7 @@ export const experience: readonly Role[] = [
     points: [
       "Earned a life and accident and sickness insurance licence (LLQP, FSRA Ontario) while studying full time.",
       "Run client needs assessments that turn income, goals and risk into coverage and savings plans.",
-      "Review clients' existing investments and explain next steps in plain language so they feel confident.",
+      "Review clients' existing investments and plan next steps with them, explaining complex products in plain language so they feel confident about their money.",
     ],
   },
   {
@@ -113,7 +113,8 @@ export const experience: readonly Role[] = [
     summary: "Two years on the register and in the bakery through the busiest shifts of the week.",
     points: [
       "Became the go to person for tech problems on shift, helping customers and coworkers troubleshoot store systems.",
-      "Kept checkout and high volume bakery output fast and accurate through 2+ years of peak shifts.",
+      "Kept checkout fast and accurate through 2+ years of high traffic shifts, owning every cash and POS transaction end to end.",
+      "Kept high volume bakery output on schedule at peak hours while meeting food safety and sanitation standards.",
     ],
   },
   {
