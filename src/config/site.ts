@@ -10,7 +10,7 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
   links: {
     github: "https://github.com/Vishwapat",
-    linkedin: "https://www.linkedin.com/in/vishwa-p-518408328/",
+    linkedin: "https://www.linkedin.com/in/vishwapatel-cs/",
     repo: "https://github.com/Vishwapat/portfolio",
   },
 } as const;
