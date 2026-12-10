@@ -121,7 +121,7 @@ export const projects: readonly Project[] = [
     tagline: "Team project, my screens",
     highlights: [
       "Most commits on a five person team (18 of 69)",
-      "About 3,100 of the 8,800 lines of source",
+      "About 3,000 of the 7,800 lines of Java, the most on the team",
       "19 of the team's 62 JUnit tests",
       "Wrote and ran all 12 system tests",
       "Passed acceptance testing with the TA",
