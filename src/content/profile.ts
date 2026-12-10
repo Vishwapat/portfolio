@@ -93,7 +93,7 @@ export const experience: readonly Role[] = [
   {
     title: "Licensed Financial Associate",
     company: "World Financial Group",
-    start: "Jul 2025",
+    start: "Jun 2025",
     end: "Present",
     type: "Part time, alongside school",
     current: true,
