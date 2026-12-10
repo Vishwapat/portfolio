@@ -65,7 +65,7 @@ export interface Footnote {
 export const heroNotes: readonly Footnote[] = [
   {
     id: "note-1",
-    text: "Three public projects, each built end to end and tested in CI.",
+    text: "Four projects built end to end and tested, three with public code and live demos.",
     href: "/projects",
     link: "See the projects",
   },

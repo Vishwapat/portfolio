@@ -1,7 +1,7 @@
 /** single source of truth for site-wide identity and urls */
 export const site = {
   name: "Vishwa Patel",
-  title: "Vishwa Patel | Software Engineer",
+  title: "Vishwa Patel | Full Stack Developer",
   description:
     "Computer Science student at Western University who builds full stack software and ships it to production standards.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishwapat.vercel.app",
